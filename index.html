@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Laboratorio de las Potencias</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-ico">⚗️</span> Laboratorio de Potencias</div>
+    <div class="topbar-info" id="topbar-info" hidden>
+      <span class="chip" id="chip-name"></span>
+      <span class="chip chip-best">🏆 Mejor nota: <strong id="chip-best">–</strong></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INICIO -->
+    <section id="screen-start" class="screen">
+      <div class="card hero">
+        <div class="flask" aria-hidden="true">🧪</div>
+        <h1>EL LABORATORIO DE LAS POTENCIAS</h1>
+        <p class="subtitle">Investiga, calcula y descubre los secretos de las potencias</p>
+        <p class="lead">
+          Resolverás <strong>10 experimentos</strong> con potencias. En cada uno tendrás que indicar
+          el <strong>signo</strong>, calcular el <strong>valor</strong> y elegir la <strong>justificación</strong>.
+          Puntúa sobre 10 y cuenta tu primera corrección de cada ejercicio.
+        </p>
+        <p class="note">🔁 Puedes repetir la actividad todas las veces que quieras para mejorar tu nota.</p>
+        <form id="start-form" novalidate>
+          <label for="input-name">Nombre y apellidos</label>
+          <input id="input-name" type="text" autocomplete="name" placeholder="Escribe tu nombre y apellidos" maxlength="80">
+          <p class="error" id="start-error" role="alert" hidden>Escribe tu nombre y apellidos (nombre y al menos un apellido) para comenzar.</p>
+          <button type="submit" class="btn btn-primary btn-big">COMENZAR</button>
+        </form>
+      </div>
+      <div class="card" id="start-history" hidden>
+        <h2>📒 Tu cuaderno de laboratorio</h2>
+        <div id="start-history-body"></div>
+      </div>
+    </section>
+
+    <!-- 2. RECUERDA -->
+    <section id="screen-learn" class="screen" hidden>
+      <div class="section-head">
+        <h2>📘 RECUERDA: las reglas del laboratorio</h2>
+        <p>Toca cada tarjeta para ver el experimento paso a paso.</p>
+      </div>
+      <div class="rules" id="rules"></div>
+      <div class="center">
+        <button class="btn btn-primary btn-big" id="btn-start-practice">¡LO HE ENTENDIDO! EMPEZAR A PRACTICAR</button>
+      </div>
+    </section>
+
+    <!-- 3-5. EJERCICIOS -->
+    <section id="screen-game" class="screen" hidden>
+      <div class="progress-wrap">
+        <div class="progress-text">
+          <span id="game-number">Ejercicio 1 de 10</span>
+          <span id="game-level" class="chip"></span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" id="game-progress">
+          <div class="progress-bar" id="game-bar"></div>
+        </div>
+      </div>
+
+      <div class="card exercise">
+        <p class="eyebrow">Analiza la expresión</p>
+        <div class="expr" id="game-expr" aria-live="polite"></div>
+
+        <div class="part" id="part-sign">
+          <h3><span class="badge">A</span> Signo <small>¿Qué signo tendrá el resultado?</small></h3>
+          <div class="options options-row">
+            <label class="opt"><input type="radio" name="sign" value="+"><span>Positivo (+)</span></label>
+            <label class="opt"><input type="radio" name="sign" value="-"><span>Negativo (−)</span></label>
+          </div>
+          <p class="mark" id="mark-sign"></p>
+        </div>
+
+        <div class="part" id="part-value">
+          <h3><span class="badge">B</span> Solución <small>¿Cuál es el valor de la potencia?</small></h3>
+          <input id="input-value" type="text" inputmode="text" autocomplete="off" placeholder="Ej.: -8   ó   1/4" maxlength="14">
+          <p class="hint-small" id="value-help">Escribe un número entero o una fracción simplificada (a/b).</p>
+          <p class="mark" id="mark-value"></p>
+        </div>
+
+        <div class="part" id="part-just">
+          <h3><span class="badge">C</span> Justificación <small>¿Por qué tiene ese signo?</small></h3>
+          <div class="options" id="just-options"></div>
+          <p class="mark" id="mark-just"></p>
+        </div>
+
+        <p class="error" id="game-error" role="alert" hidden>Completa los tres apartados antes de comprobar.</p>
+        <div class="feedback" id="game-feedback" hidden></div>
+
+        <div class="actions">
+          <button class="btn btn-primary btn-big" id="btn-check">COMPROBAR RESPUESTA</button>
+          <button class="btn btn-accent btn-big" id="btn-next" hidden>SIGUIENTE ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RESULTADOS -->
+    <section id="screen-results" class="screen" hidden>
+      <div class="card results">
+        <h2 id="res-title"></h2>
+        <div class="res-top">
+          <div class="donut" id="res-donut"><div class="donut-in"><strong id="res-grade"></strong><span>sobre 10</span></div></div>
+          <div class="res-stats">
+            <div class="stat"><strong id="res-pct"></strong><span>de aciertos</span></div>
+            <div class="stat"><strong id="res-correct"></strong><span>ejercicios perfectos</span></div>
+            <div class="stat"><strong id="res-best"></strong><span>mejor nota</span></div>
+          </div>
+        </div>
+        <p class="message" id="res-message"></p>
+        <div id="res-cats" class="cats"></div>
+        <div class="actions">
+          <button class="btn btn-primary btn-big" id="btn-retry">VOLVER A INTENTARLO</button>
+          <button class="btn btn-ghost btn-big" id="btn-review">REPASAR MIS ERRORES</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📒 Historial de intentos</h2>
+        <div id="res-history"></div>
+      </div>
+    </section>
+
+    <!-- REPASO -->
+    <section id="screen-review" class="screen" hidden>
+      <div class="section-head">
+        <h2>🔍 Repaso de errores</h2>
+      </div>
+      <div id="review-list"></div>
+      <div class="center">
+        <button class="btn btn-ghost" id="btn-back-results">⬅ Volver a los resultados</button>
+        <button class="btn btn-primary" id="btn-retry2">VOLVER A INTENTARLO</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Laboratorio de Potencias · Matemáticas 2.º ESO<br><small>Actividad interactiva creada por Sergio Jodral Estepa, profesor de matemáticas, con tecnología IA</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
